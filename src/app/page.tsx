@@ -6,6 +6,7 @@ import { JoinSection } from "@/components/JoinSection";
 import { OwnerPhilosophy } from "@/components/OwnerPhilosophy";
 import { NotesSection } from "@/components/NotesSection";
 import { Footer } from "@/components/Footer";
+import { COURSES } from "@/lib/constants";
 
 const otoNakamaFeatures = [
   {
@@ -137,7 +138,7 @@ export default function HomePage() {
 
         <CourseDetail
           id="friends"
-          titleJa="おとなかまコース"
+          titleJa={COURSES.otoNakama.name}
           titleEn="Oto-Nakama"
           features={otoNakamaFeatures}
           extraContent={otoNakamaExtra}
@@ -150,9 +151,9 @@ export default function HomePage() {
             "動画をアップしたいけど公開のSNSはコワイ！",
             "わからないことを気軽に相談できる優しい仲間が欲しい！",
           ]}
-          planName="♪おとなかまコース"
-          price="980円"
-          priceUnit="/月"
+          planName={COURSES.otoNakama.planName}
+          price={COURSES.otoNakama.price}
+          priceUnit={COURSES.otoNakama.priceUnit}
           buttonHref="#join"
           highlightClass="bg-cream-footer text-brown"
         />
@@ -161,7 +162,7 @@ export default function HomePage() {
 
         <CourseDetail
           id="study"
-          titleJa="おとまなびコース"
+          titleJa={COURSES.otoManabi.name}
           titleEn="Oto-Manabi"
           preamble={otoManabiPreamble}
           features={otoManabiFeatures}
@@ -175,9 +176,9 @@ export default function HomePage() {
             "少人数コミュニティで一人ひとりと親密に平和につながりたい！",
             "上達したい！という思いを持った仲間と共に励まし合いながら頑張りたい！！",
           ]}
-          planName="♪おとまなびコース"
-          price="3,900円"
-          priceUnit="/月"
+          planName={COURSES.otoManabi.planName}
+          price={COURSES.otoManabi.price}
+          priceUnit={COURSES.otoManabi.priceUnit}
           buttonHref="#join"
           highlightClass="bg-pink-bg text-pink-accent"
         />

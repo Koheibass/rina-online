@@ -1,29 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DiscordNews from "./DiscordNews";
-
-const newsItems = [
-  {
-    date: "2024.02.17",
-    day: "Sat",
-    href: "/news/20240217",
-    title: "【おとまなび】アンサンブル交流会開催決定！！",
-  },
-  {
-    date: "2024.01.21",
-    day: "Sat",
-    href: "/news/20240121",
-    title:
-      '"メンタルトレーニング研究家 大木美穂先生による特別講座"　開講決定!!',
-  },
-  {
-    date: "2023.09.18",
-    day: "Mon",
-    href: "/",
-    title:
-      'クラシック愛好家のためのオンラインコミュニティ"おといのちオンライン"開設のお知らせ',
-  },
-];
+import { newsArticles, formatNewsDate } from "@/lib/newsData";
 
 export function NewsSection() {
   return (
@@ -55,20 +33,27 @@ export function NewsSection() {
         </h3>
         <DiscordNews />
         <div className="text-[13px] lg:text-[20px] text-brown">
-          {newsItems.map((item) => (
-            <div key={item.href + item.date} className="mb-2">
-              <div className="text-brown-light">
-                &quot;{item.date}&quot;
-                <small> ({item.day})</small>
+          {newsArticles.map((article) => {
+            const { date, day } = formatNewsDate(article.date);
+            return (
+              <div key={article.slug} className="mb-2">
+                <div className="text-brown-light">
+                  {date}
+                  <small> ({day})</small>
+                </div>
+                {article.content !== null ? (
+                  <Link
+                    href={`/news/${article.slug}`}
+                    className="text-pink-accent underline decoration-pink-link"
+                  >
+                    {article.title}
+                  </Link>
+                ) : (
+                  <span>{article.title}</span>
+                )}
               </div>
-              <Link
-                href={item.href}
-                className="text-pink-accent underline decoration-pink-link"
-              >
-                {item.title}
-              </Link>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

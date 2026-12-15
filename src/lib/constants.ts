@@ -30,7 +30,7 @@ export const COURSES = {
 export const NAV_ITEMS = [
   { href: "#friends", label: "おとなかまコース" },
   { href: "#study", label: "おとまなびコース" },
-  { href: "#join", label: "ご参加の流れ" },
+  { href: "#join", label: "ご入会までの流れ" },
   { href: "#thought", label: "オーナーの想い" },
   { href: "#notes", label: "注意事項" },
 ] as const;

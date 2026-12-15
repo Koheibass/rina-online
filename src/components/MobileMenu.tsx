@@ -12,7 +12,9 @@ export function MobileMenu() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="relative w-6 h-5 mr-4 flex flex-col justify-between"
-        aria-label="メニュー"
+        aria-label={isOpen ? "メニューを閉じる" : "メニューを開く"}
+        aria-expanded={isOpen}
+        aria-controls="mobile-menu"
       >
         <span
           className={`block w-full h-0.5 bg-brown-light transition-all duration-300 origin-center ${
@@ -33,6 +35,8 @@ export function MobileMenu() {
 
       {/* Slide menu */}
       <ul
+        id="mobile-menu"
+        inert={!isOpen}
         className={`fixed top-14 right-0 w-full bg-white/90 transition-transform duration-300 z-50 list-none p-0 m-0 shadow-md ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}

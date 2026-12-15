@@ -1,11 +1,13 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { newsArticles, getNewsArticle } from "@/lib/newsData";
+import { newsArticles, getNewsArticle, formatNewsDate } from "@/lib/newsData";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
-  return newsArticles.map((article) => ({ slug: article.slug }));
+  return newsArticles
+    .filter((article) => article.content !== null)
+    .map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({
@@ -18,6 +20,8 @@ export async function generateMetadata({
   return { title: article?.title ?? "ニュース" };
 }
 
+export const dynamicParams = false;
+
 export default async function NewsPage({
   params,
 }: {
@@ -29,6 +33,7 @@ export default async function NewsPage({
   if (!article) {
     notFound();
   }
+  const { date, day } = formatNewsDate(article.date);
 
   return (
     <div className="max-w-3xl mx-auto py-8">
@@ -37,7 +42,7 @@ export default async function NewsPage({
           {article.title}
         </h1>
         <div className="text-sm text-brown-light mb-4">
-          &quot;{article.date}&quot;
+          {date} <small>({day})</small>
         </div>
         {article.image && (
           <Image

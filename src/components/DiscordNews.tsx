@@ -57,6 +57,8 @@ export default function DiscordNews() {
         >
           <div className="flex items-center gap-2 mb-1">
             {msg.author.avatar && (
+              // Discord CDN の外部画像。next/image の remotePatterns 管理を避けるため <img> のまま
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={msg.author.avatar}
                 alt={msg.author.name}
@@ -78,6 +80,7 @@ export default function DiscordNews() {
           {msg.images.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
               {msg.images.map((url) => (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={url}
                   src={url}
