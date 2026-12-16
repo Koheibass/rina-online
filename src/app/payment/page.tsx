@@ -13,17 +13,17 @@ export default function PaymentPage() {
   return (
     <>
       <HeaderSimple />
-      <main className="grow bg-cream-main px-4 lg:px-20">
+      <main className="grow bg-paper px-4 lg:px-20">
         <section className="py-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12">
             <div>
-              <h3 className="text-center text-brown my-4">
+              <h3 className="text-center text-ink my-4">
                 <div className="text-lg lg:text-xl font-bold">
                   {COURSES.otoNakama.name}
                 </div>
                 <div className="section-subtitle">About</div>
               </h3>
-              <div className="text-center text-sm lg:text-base text-brown mb-4">
+              <div className="text-center text-sm lg:text-base text-ink mb-4">
                 ＼ 練習内容などを共有できてモチベーションアップ！ ／
               </div>
               <PriceBox
@@ -36,13 +36,13 @@ export default function PaymentPage() {
               />
             </div>
             <div>
-              <h3 className="text-center text-brown my-4">
+              <h3 className="text-center text-ink my-4">
                 <div className="text-lg lg:text-xl font-bold">
                   {COURSES.otoManabi.name}
                 </div>
                 <div className="section-subtitle">About</div>
               </h3>
-              <div className="text-center text-sm lg:text-base text-brown mb-4">
+              <div className="text-center text-sm lg:text-base text-ink mb-4">
                 ＼ オフ会でより濃く繋がれる♪学びのコンテンツ多数！／
               </div>
               <PriceBox
@@ -56,7 +56,7 @@ export default function PaymentPage() {
             </div>
           </div>
           <div className="text-center my-8">
-            <Link href="/" className="text-pink-link underline">
+            <Link href="/" className="text-mauve-deep underline">
               Topに戻る
             </Link>
           </div>

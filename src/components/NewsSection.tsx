@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import DiscordNews from "./DiscordNews";
 import { newsArticles, formatNewsDate } from "@/lib/newsData";
@@ -6,45 +5,26 @@ import { newsArticles, formatNewsDate } from "@/lib/newsData";
 export function NewsSection() {
   return (
     <section className="mb-8">
-      {/* Top description */}
-      <div className="flex items-center gap-2 justify-center my-8">
-        <Image
-          src="/images/Gclef.png"
-          alt="ト音記号"
-          width={30}
-          height={60}
-          className="w-[5%] max-w-[30px]"
-        />
-        <p className="text-xs lg:text-[22px] text-brown text-center leading-relaxed">
-          クラシック音楽愛好家のためのコミュニティです♪
-          <br />
-          オンラインでの交流がメインの &quot;おとなかま&quot; コースと､
-          <br />
-          オフラインでの交流に加えて学びを深める &quot;おとまなび&quot;
-          コースがあります。
-        </p>
-      </div>
-
       {/* Latest Info */}
-      <div className="mt-10 bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-brown mb-6">
-          <div className="text-[13px] lg:text-[25px] font-bold">最新情報</div>
+      <div className="mt-6 lg:mt-10 bg-white rounded-2xl shadow-card p-6 lg:p-10">
+        <h3 className="text-center text-ink mb-6">
+          <div className="text-[15px] lg:text-[22px] font-medium tracking-[0.15em]">最新情報</div>
           <div className="section-subtitle">News</div>
         </h3>
         <DiscordNews />
-        <div className="text-[13px] lg:text-[20px] text-brown">
+        <div className="text-[13px] lg:text-[20px] text-ink">
           {newsArticles.map((article) => {
             const { date, day } = formatNewsDate(article.date);
             return (
               <div key={article.slug} className="mb-2">
-                <div className="text-brown-light">
+                <div className="text-ink-soft">
                   {date}
                   <small> ({day})</small>
                 </div>
                 {article.content !== null ? (
                   <Link
                     href={`/news/${article.slug}`}
-                    className="text-pink-accent underline decoration-pink-link"
+                    className="text-mauve-deep underline decoration-mauve-soft"
                   >
                     {article.title}
                   </Link>
@@ -59,13 +39,13 @@ export function NewsSection() {
 
       {/* About */}
       <div className="mt-10 bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-brown mb-6">
-          <div className="text-[13px] lg:text-[25px] font-bold">
+        <h3 className="text-center text-ink mb-6">
+          <div className="text-[15px] lg:text-[22px] font-medium tracking-[0.15em]">
             おといのちオンラインとは
           </div>
           <div className="section-subtitle">About</div>
         </h3>
-        <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed">
+        <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed">
           <p>
             　おといのちオンラインは、
             &quot;年齢や性別はもちろん、音楽演奏歴や愛好歴もさまざまなクラシック音楽愛好家が、音楽好きな仲間と出会って語り合える、

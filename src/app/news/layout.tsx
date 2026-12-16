@@ -9,7 +9,7 @@ export default function NewsLayout({
   return (
     <>
       <HeaderSimple />
-      <main className="grow px-4 lg:px-20 bg-cream-main">{children}</main>
+      <main className="grow px-4 lg:px-20 bg-paper">{children}</main>
       <Footer />
     </>
   );

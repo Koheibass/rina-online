@@ -1,5 +1,5 @@
 import { Header } from "@/components/Header";
-import { HeroCarousel } from "@/components/HeroCarousel";
+import { Hero } from "@/components/Hero";
 import { NewsSection } from "@/components/NewsSection";
 import { CourseDetail } from "@/components/CourseDetail";
 import { JoinSection } from "@/components/JoinSection";
@@ -37,7 +37,7 @@ const otoNakamaFeatures = [
 
 const otoNakamaExtra = (
   <div className="mb-4">
-    <div className="bg-cream-footer font-bold py-1 px-2 rounded inline-block mb-1">
+    <div className="bg-peach font-bold py-1 px-2 rounded inline-block mb-1">
       他にも例えば…
     </div>
     <p>
@@ -86,7 +86,7 @@ const otoManabiFeatures = [
 ];
 
 const otoManabiExtra = (
-  <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed mb-4">
+  <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed mb-4">
     <p>
       →2023年11月に鎌倉にて、12月に大阪にて第1回オフ会開催しました♪
       <br />
@@ -100,7 +100,7 @@ const otoManabiExtra = (
       レッスンご希望の方はぜひご参加ください♪
     </p>
     <div className="mt-4">
-      <div className="bg-pink-bg text-pink-accent font-bold py-1 px-2 rounded inline-block mb-1">
+      <div className="bg-lavender text-mauve-deep font-bold py-1 px-2 rounded inline-block mb-1">
         今後の展開予定は…
       </div>
       <p>
@@ -130,11 +130,11 @@ export default function HomePage() {
   return (
     <>
       <Header />
-      <HeroCarousel />
-      <main className="grow bg-cream-main px-4 lg:px-20 py-4 lg:py-8">
+      <Hero />
+      <main className="grow bg-paper px-4 lg:px-20 py-4 lg:py-8">
         <NewsSection />
 
-        <hr className="border-t border-cream-border my-8 lg:my-12" />
+        <hr className="border-t border-line my-8 lg:my-12" />
 
         <CourseDetail
           id="friends"
@@ -155,10 +155,10 @@ export default function HomePage() {
           price={COURSES.otoNakama.price}
           priceUnit={COURSES.otoNakama.priceUnit}
           buttonHref="#join"
-          highlightClass="bg-cream-footer text-brown"
+          highlightClass="bg-peach text-ink"
         />
 
-        <hr className="border-t border-cream-border my-8 lg:my-12" />
+        <hr className="border-t border-line my-8 lg:my-12" />
 
         <CourseDetail
           id="study"
@@ -180,18 +180,18 @@ export default function HomePage() {
           price={COURSES.otoManabi.price}
           priceUnit={COURSES.otoManabi.priceUnit}
           buttonHref="#join"
-          highlightClass="bg-pink-bg text-pink-accent"
+          highlightClass="bg-lavender text-mauve-deep"
         />
 
-        <hr className="border-t border-cream-border my-8 lg:my-12" />
+        <hr className="border-t border-line my-8 lg:my-12" />
 
         <JoinSection />
 
-        <hr className="border-t border-cream-border my-8 lg:my-12" />
+        <hr className="border-t border-line my-8 lg:my-12" />
 
         <OwnerPhilosophy />
 
-        <hr className="border-t border-cream-border my-8 lg:my-12" />
+        <hr className="border-t border-line my-8 lg:my-12" />
 
         <NotesSection />
       </main>

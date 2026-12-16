@@ -40,12 +40,12 @@ export function CourseDetail({
       <SectionTitle title={titleJa} subtitle={titleEn} id={id} />
       <div>
         <div className="bg-white rounded-2xl shadow-card p-6 lg:p-10 mb-8">
-          <h3 className="text-center text-brown mb-6">
-            <div className="text-sm lg:text-base font-bold bg-cream-footer inline-block px-5 py-1.5 rounded-full">
+          <h3 className="text-center text-ink mb-6">
+            <div className="text-sm lg:text-base font-bold bg-peach inline-block px-5 py-1.5 rounded-full">
               {titleJa}でできること
             </div>
           </h3>
-          <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed">
+          <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed">
             {preamble}
             {features.map((feature) => (
               <div key={feature.label} className="mb-4">
@@ -60,12 +60,12 @@ export function CourseDetail({
         </div>
 
         <div className="bg-white rounded-2xl shadow-card p-6 lg:p-10 mb-8">
-          <h3 className="text-center text-brown mb-6">
-            <div className="text-sm lg:text-base font-bold bg-cream-footer inline-block px-5 py-1.5 rounded-full">
+          <h3 className="text-center text-ink mb-6">
+            <div className="text-sm lg:text-base font-bold bg-peach inline-block px-5 py-1.5 rounded-full">
               {titleJa}は、こんな方にオススメ！
             </div>
           </h3>
-          <div className="text-center text-[13px] lg:text-[20px] text-brown leading-loose">
+          <div className="text-center text-[13px] lg:text-[20px] text-ink leading-loose">
             {recommendations.map((rec) => (
               <div key={rec}>✩ {rec}</div>
             ))}

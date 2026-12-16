@@ -1,18 +1,18 @@
 import Link from "next/link";
 
-interface OrangeButtonProps {
+interface PillButtonProps {
   href: string;
   children: React.ReactNode;
   external?: boolean;
 }
 
-export function OrangeButton({
+export function PillButton({
   href,
   children,
   external = false,
-}: OrangeButtonProps) {
+}: PillButtonProps) {
   const classes =
-    "inline-block text-dark-button bg-gold-button px-6 lg:px-16 py-2 lg:py-3 rounded-full shadow-button font-bold text-center no-underline transition-all duration-300 hover:text-white hover:bg-gold-button-hover hover:shadow-md hover:scale-[1.03]";
+    "inline-block text-white bg-mauve-deep px-8 lg:px-16 py-2.5 lg:py-3 rounded-full shadow-button font-medium tracking-[0.15em] text-center no-underline transition-all duration-300 hover:bg-mauve hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mauve-deep";
 
   if (external) {
     return (

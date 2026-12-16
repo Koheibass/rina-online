@@ -22,11 +22,11 @@ export function OwnerPhilosophy() {
           />
         </div>
         <div className="mt-4 lg:mt-0 lg:pl-5">
-          <div className="text-xl lg:text-2xl text-brown">
+          <div className="text-xl lg:text-2xl text-ink">
             赤星 里奈
-            <span className="font-cursive text-base lg:text-lg ml-2">Rina Akaboshi</span>
+            <span className="font-label italic text-mauve text-base lg:text-xl ml-3">Rina Akaboshi</span>
           </div>
-          <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed mt-4">
+          <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed mt-4">
             <p>
               皆さま、初めまして。
               クラシック音楽愛好家コミュニティ&quot;おといのちオンライン&quot;
@@ -51,7 +51,7 @@ export function OwnerPhilosophy() {
       </div>
 
       {/* Philosophy part 1 */}
-      <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed mb-8">
+      <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed mb-8">
         <p>
           それは、「クラシック音楽の愛好家同士が繋がれる場所がない」ということです。
         </p>
@@ -80,7 +80,7 @@ export function OwnerPhilosophy() {
             className="w-full lg:w-[400px] rounded-2xl shadow-card"
           />
         </div>
-        <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed mt-4 lg:mt-0 lg:pl-5">
+        <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed mt-4 lg:mt-0 lg:pl-5">
           <p>
             せっかく自分の中の学びや、楽しかった瞬間、
             うまくいった演奏やそうでない演奏をシェアしたくても、
@@ -109,7 +109,7 @@ export function OwnerPhilosophy() {
       </div>
 
       {/* Philosophy conclusion */}
-      <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed">
+      <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed">
         <p>
           「クラシック音楽仲間を作りたかったら、おといのちオンラインに行けば大丈夫だよ！」
         </p>

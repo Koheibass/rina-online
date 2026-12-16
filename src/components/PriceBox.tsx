@@ -1,4 +1,4 @@
-import { OrangeButton } from "./OrangeButton";
+import { PillButton } from "./PillButton";
 
 interface PriceBoxProps {
   planName: string;
@@ -18,7 +18,7 @@ export function PriceBox({
   external = false,
 }: PriceBoxProps) {
   return (
-    <div className="px-4 lg:px-8 py-6 my-8 text-dark-text bg-cream-box rounded-2xl shadow-card">
+    <div className="px-4 lg:px-8 py-6 my-8 text-ink bg-ivory rounded-2xl shadow-card">
       <h2 className="text-[14px] md:text-[20px] lg:text-[30px] text-center">
         {planName}
         <div className="text-2xl md:text-3xl lg:text-[40px] font-extrabold">
@@ -29,9 +29,9 @@ export function PriceBox({
         </div>
       </h2>
       <div className="text-center">
-        <OrangeButton href={buttonHref} external={external}>
+        <PillButton href={buttonHref} external={external}>
           {buttonText}
-        </OrangeButton>
+        </PillButton>
       </div>
     </div>
   );
