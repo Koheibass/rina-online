@@ -12,7 +12,7 @@ export function PillButton({
   external = false,
 }: PillButtonProps) {
   const classes =
-    "inline-block text-white bg-mauve-deep px-8 lg:px-16 py-2.5 lg:py-3 rounded-full shadow-button font-medium tracking-[0.15em] text-center no-underline transition-all duration-300 hover:bg-mauve hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mauve-deep";
+    "inline-block whitespace-nowrap text-white bg-mauve-deep px-6 sm:px-8 lg:px-16 py-2.5 lg:py-3 rounded-full shadow-button font-medium tracking-[0.08em] sm:tracking-[0.15em] text-center no-underline transition-all duration-300 hover:bg-mauve hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mauve-deep";
 
   if (external) {
     return (

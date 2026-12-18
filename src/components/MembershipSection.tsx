@@ -70,7 +70,7 @@ export function MembershipSection() {
           </ul>
 
           {/* 入会ボタン（入会までの流れへ） */}
-          <div className="px-6 pb-8 lg:pb-10 text-center">
+          <div className="px-4 sm:px-6 pb-8 lg:pb-10 text-center">
             <PillButton href="#join">おとまなびに入会する</PillButton>
             <p className="mt-4 text-[12px] lg:text-[14px] text-ink-soft">
               初心者・独学の方も歓迎いたします。
