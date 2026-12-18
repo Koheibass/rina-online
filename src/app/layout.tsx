@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { Castoro, Shippori_Mincho, Parisienne } from "next/font/google";
+import { Zen_Maru_Gothic, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
-const castoro = Castoro({
+const zenMaru = Zen_Maru_Gothic({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-castoro",
+  weight: ["400", "500", "700"],
+  variable: "--font-zen-maru",
 });
 
-const shipporiMincho = Shippori_Mincho({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-shippori-mincho",
-});
-
-const parisienne = Parisienne({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-parisienne",
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
 });
 
 export const metadata: Metadata = {
@@ -44,9 +39,9 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${castoro.variable} ${shipporiMincho.variable} ${parisienne.variable}`}
+      className={`${zenMaru.variable} ${cormorant.variable}`}
     >
-      <body className="font-serif">
+      <body className="font-sans">
         <div className="flex flex-col relative min-h-screen">{children}</div>
       </body>
     </html>

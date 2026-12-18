@@ -1,42 +1,44 @@
 @import "tailwindcss";
 
 @utility shadow-soft {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 0 rgba(72, 60, 64, 0.05);
 }
 
 @utility shadow-card {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 24px rgba(72, 60, 64, 0.07), 0 1px 3px rgba(72, 60, 64, 0.04);
 }
 
 @utility shadow-button {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 14px rgba(124, 95, 102, 0.22);
 }
 
 @theme inline {
-  --color-brown: #937a43;
-  --color-brown-light: #a07c43;
-  --color-brown-border: #9d8566;
-  --color-cream-header: #FFEECC;
-  --color-cream-main: #fefaff;
-  --color-cream-footer: #FFF7E6;
-  --color-cream-box: #fcf8e1;
-  --color-cream-border: #FFF0CF;
-  --color-cream-border-alt: #FFE8B5;
-  --color-gold-button: #ffd477;
-  --color-gold-button-border: #ffc23f;
-  --color-gold-button-hover: #f56500;
-  --color-gold-button-hover-border: #b84c00;
-  --color-pink-accent: #ec4899;
-  --color-pink-light: #ee71bf;
-  --color-pink-bg: #ffeeee;
-  --color-pink-link: #ff9a9a;
-  --color-dark-text: #2c2c2f;
-  --color-dark-box: #4D483E;
-  --color-dark-button: #4D4A45;
+  /*
+   * ベースパレット（5色）
+   *   #F9F5F1 背景 / #E8D7D7 ピンクベージュ / #A77C85 モーヴ
+   *   #BDA17D ゴールドベージュ / #483C40 文字
+   * それ以外の値は、文字のコントラストを確保するためにこの5色を混ぜて作った濃淡。
+   */
+  /* 文字 */
+  --color-ink: #483c40;
+  --color-ink-soft: #6b6163; /* ink と背景の中間（日付・補足用） */
+  /* アクセント（モーヴ） */
+  --color-mauve: #a77c85; /* 大きい文字・装飾用 */
+  --color-mauve-deep: #7c5f66; /* 小さい文字・ボタン用（mauve を ink 寄りに） */
+  --color-mauve-soft: #e8d7d7;
+  /* アクセント（ゴールドベージュ） */
+  --color-gold: #bda17d; /* 装飾用（文字には使わない） */
+  --color-sand: #e7dcce; /* gold を背景で薄めたもの */
+  /* 背景 */
+  --color-paper: #f9f5f1;
+  --color-ivory: #f0e8e0;
+  --color-blush: #f0e4e3;
+  /* 五線・罫線 */
+  --color-staff: #d5c3ab;
+  --color-line: #ebdeda;
 
-  --font-serif: var(--font-shippori-mincho), serif;
-  --font-heading: var(--font-castoro), serif;
-  --font-cursive: var(--font-parisienne), cursive;
+  --font-sans: var(--font-zen-maru), "Hiragino Maru Gothic ProN", sans-serif;
+  --font-label: var(--font-cormorant), serif;
 }
 
 html {
@@ -45,18 +47,22 @@ html {
 
 body {
   margin: 0;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
 }
 
-/* Section title decorative lines */
+/* セクション見出しの英字ラベル（左右に細い線） */
 .section-title-divider {
-  font-family: var(--font-cursive);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--color-mauve-deep);
   text-align: center;
   width: 100%;
   display: inline-block;
   position: relative;
-  text-transform: capitalize;
 }
 
 .section-title-divider::before,
@@ -65,8 +71,8 @@ body {
   position: absolute;
   top: 50%;
   height: 1px;
-  background-color: #c4a96a;
-  width: calc(50% - 3rem);
+  background-color: var(--color-staff);
+  width: calc(50% - 3.5rem);
 }
 
 .section-title-divider::before {
@@ -77,10 +83,76 @@ body {
   right: 0;
 }
 
-/* Section subtitle (without lines) */
+/* 小見出しの英字ラベル */
 .section-subtitle {
-  font-family: var(--font-cursive);
-  font-size: 14px;
-  text-align: center;
-  text-transform: capitalize;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--color-mauve-deep);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* 五線を左から伸ばす */
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.staff-line {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: draw-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* 音符がゆっくり揺れる */
+@keyframes float-note {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+.float-note {
+  animation: float-note 6s ease-in-out infinite;
+}
+
+/* 読み込み時にふわっと出す */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up,
+  .float-note {
+    animation: none;
+  }
+  .staff-line {
+    animation: none;
+    transform: none;
+  }
 }

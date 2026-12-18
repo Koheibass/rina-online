@@ -1,86 +1,99 @@
-import Image from "next/image";
-import Link from "next/link";
-import DiscordNews from "./DiscordNews";
-import { newsArticles, formatNewsDate } from "@/lib/newsData";
+import { Fragment } from "react";
+
+/** 行頭にこれが付いた行は、スマホ・タブレット（lg 未満）のときだけ改行する */
+const SP = "sp:";
+
+// About の本文。配列の要素ごとに改行する（中央揃えなので、意味の切れ目で区切る）
+const ABOUT_PARAGRAPHS = [
+  ["音楽が好きという気持ちに、", "年齢も、性別も、", "sp:演奏歴も関係ありません。"],
+  [
+    "おといのちオンラインは、",
+    "sp:クラシック音楽を愛する人々が出会い、",
+    "互いの個性や価値観を尊重しながら、",
+    "sp:音楽の楽しさを分かち合える",
+    "sp:会員制コミュニティです。",
+  ],
+  [
+    "日々の練習で感じた小さな喜びや発見、",
+    "sp:大好きな作品への想い、",
+    "ときには練習の悩みや本番前の不安も。",
+  ],
+  [
+    "気軽に語り合い、",
+    "sp:励まし合える仲間がいることで、",
+    "いつもの音楽生活が",
+    "sp:少しずつ豊かになっていきます。",
+  ],
+  ["積極的に交流するのも、", "仲間の投稿を眺めながら", "sp:自分のペースで楽しむのも自由です。"],
+  ["誰もが安心して音楽を楽しめる、", "日本一平和で優しい", "sp:音楽コミュニティを目指しています。"],
+];
+
+const CONCERNS = [
+  "身近にクラシック音楽について語り合える仲間がいない",
+  "ひとりで練習していると、モチベーションが続かない",
+  "大人になってから音楽を学ぶ機会が少ない",
+  "練習や演奏について、気軽に相談できる相手がほしい",
+  "演奏動画を共有したいけれど、公開SNSには抵抗がある",
+  "音楽史や作品について、もっと深く知りたい",
+  "大好きな音楽を通じて、人とのつながりを広げたい",
+];
 
 export function NewsSection() {
   return (
     <section className="mb-8">
-      {/* Top description */}
-      <div className="flex items-center gap-2 justify-center my-8">
-        <Image
-          src="/images/Gclef.png"
-          alt="ト音記号"
-          width={30}
-          height={60}
-          className="w-[5%] max-w-[30px]"
-        />
-        <p className="text-xs lg:text-[22px] text-brown text-center leading-relaxed">
-          クラシック音楽愛好家のためのコミュニティです♪
-          <br />
-          オンラインでの交流がメインの &quot;おとなかま&quot; コースと､
-          <br />
-          オフラインでの交流に加えて学びを深める &quot;おとまなび&quot;
-          コースがあります。
-        </p>
-      </div>
-
-      {/* Latest Info */}
-      <div className="mt-10 bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-brown mb-6">
-          <div className="text-[13px] lg:text-[25px] font-bold">最新情報</div>
-          <div className="section-subtitle">News</div>
+      {/* こんなことはありませんか？ */}
+      {/* 少しヒーローに重ねて、上に浮かせる */}
+      <div className="relative z-10 -mt-8 lg:-mt-16 bg-white rounded-2xl shadow-card p-6 lg:p-10">
+        <h3 className="text-center text-ink mb-6 lg:mb-8">
+          <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
+            こんなことはありませんか？
+          </div>
+          <div className="section-subtitle">For Music Lovers</div>
         </h3>
-        <DiscordNews />
-        <div className="text-[13px] lg:text-[20px] text-brown">
-          {newsArticles.map((article) => {
-            const { date, day } = formatNewsDate(article.date);
-            return (
-              <div key={article.slug} className="mb-2">
-                <div className="text-brown-light">
-                  {date}
-                  <small> ({day})</small>
-                </div>
-                {article.content !== null ? (
-                  <Link
-                    href={`/news/${article.slug}`}
-                    className="text-pink-accent underline decoration-pink-link"
-                  >
-                    {article.title}
-                  </Link>
-                ) : (
-                  <span>{article.title}</span>
-                )}
-              </div>
-            );
-          })}
+        <ul className="mx-auto w-fit max-w-full [word-break:auto-phrase] space-y-3 lg:space-y-4 text-[13px] lg:text-[18px] text-ink leading-relaxed">
+          {CONCERNS.map((concern) => (
+            <li key={concern} className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-[0.2em] flex size-[1.3em] shrink-0 items-center justify-center rounded-full bg-sand text-[0.75em] font-bold text-ink"
+              >
+                ✓
+              </span>
+              <span>{concern}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 lg:mt-10 text-center text-ink leading-loose">
+          <p className="text-[13px] lg:text-[18px]">ひとつでも当てはまる方へ。</p>
+          <p className="mt-2 text-[15px] lg:text-[22px] font-bold text-mauve-deep">
+            おといのちオンラインで、
+            <br className="sm:hidden" />
+            音楽のある日々を
+            <br className="sm:hidden" />
+            もっと楽しんでみませんか？
+          </p>
         </div>
       </div>
 
       {/* About */}
       <div className="mt-10 bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-brown mb-6">
-          <div className="text-[13px] lg:text-[25px] font-bold">
+        <h3 className="text-center text-ink mb-6 lg:mb-8">
+          <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
             おといのちオンラインとは
           </div>
           <div className="section-subtitle">About</div>
         </h3>
-        <div className="text-[13px] lg:text-[20px] text-brown leading-relaxed">
-          <p>
-            　おといのちオンラインは、
-            &quot;年齢や性別はもちろん、音楽演奏歴や愛好歴もさまざまなクラシック音楽愛好家が、音楽好きな仲間と出会って語り合える、
-            日本一平和なコミュニティ&quot;を目指しています。
-          </p>
-          <p className="mt-6">
-            　ここでは、毎日の気軽な練習報告や、練習中に発見したこと、
-            <br />
-            好きな音楽について存分に語り合っていただけたら嬉しいです♪
-            <br />
-            文字だけでも、動画をアップすることもできるので、毎日の進捗報告はもちろん、レッスン前や本番前に励まし合える仲間をつくることができます。
-          </p>
-          <p className="mt-6">
-            そういった投稿を気軽にできるのはもちろん、見るだけでもモチベーションアップに繋がりますし、参加するだけでより一段とあなたの音楽ライフを充実させることができます！
-          </p>
+        <div className="text-center text-[13px] lg:text-[18px] text-ink leading-loose space-y-5 lg:space-y-6 [word-break:auto-phrase]">
+          {ABOUT_PARAGRAPHS.map((lines) => (
+            <p key={lines.join("")}>
+              {lines.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 && <br className={line.startsWith(SP) ? "lg:hidden" : undefined} />}
+                  {line.replace(SP, "")}
+                </Fragment>
+              ))}
+            </p>
+          ))}
         </div>
       </div>
     </section>

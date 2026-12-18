@@ -37,11 +37,11 @@ export default async function NewsPage({
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      <div className="border border-brown-border rounded-md p-6">
-        <h1 className="text-lg lg:text-2xl font-bold text-brown mb-2">
+      <div className="border border-line rounded-md p-6">
+        <h1 className="text-lg lg:text-2xl font-bold text-ink mb-2">
           {article.title}
         </h1>
-        <div className="text-sm text-brown-light mb-4">
+        <div className="text-sm text-ink-soft mb-4">
           {date} <small>({day})</small>
         </div>
         {article.image && (
@@ -53,13 +53,13 @@ export default async function NewsPage({
             className="w-full h-auto mb-4"
           />
         )}
-        <hr className="border-brown-border mb-4" />
-        <div className="text-[13px] lg:text-[15px] text-brown whitespace-pre-line leading-relaxed">
+        <hr className="border-line mb-4" />
+        <div className="text-[13px] lg:text-[15px] text-ink whitespace-pre-line leading-relaxed">
           {article.content}
         </div>
       </div>
       <div className="text-center my-8">
-        <Link href="/" className="text-pink-link underline">
+        <Link href="/" className="text-mauve-deep underline">
           Topに戻る
         </Link>
       </div>
