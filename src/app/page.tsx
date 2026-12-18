@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { NewsSection } from "@/components/NewsSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { ActivitiesSection } from "@/components/ActivitiesSection";
+import { CommunitySection } from "@/components/CommunitySection";
 import { CourseDetail } from "@/components/CourseDetail";
 import { JoinSection } from "@/components/JoinSection";
 import { OwnerPhilosophy } from "@/components/OwnerPhilosophy";
@@ -137,6 +138,7 @@ export default function HomePage() {
         <NewsSection />
         <FeaturesSection />
         <ActivitiesSection />
+        <CommunitySection />
 
         <hr className="border-t border-line my-8 lg:my-12" />
 
