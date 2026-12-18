@@ -2,7 +2,6 @@ import Image from "next/image";
 import { SectionTitle } from "./SectionTitle";
 import { StepBox } from "./StepBox";
 import { PillButton } from "./PillButton";
-import { VimeoEmbed } from "./VimeoEmbed";
 import { EXTERNAL_LINKS } from "@/lib/constants";
 
 export function JoinSection() {
@@ -76,17 +75,13 @@ export function JoinSection() {
         </p>
       </StepBox>
 
-      <div className="mt-8">
-        <SectionTitle title="ご入会＆ご退会方法解説動画" subtitle="Join" />
-        <VimeoEmbed src={EXTERNAL_LINKS.vimeoVideo} title="説明動画" />
-        <p className="text-[13px] lg:text-[20px] text-ink mt-4">
-          ※動画内は旧ホームページデザインになっています。入会方法でお困りの方は
-          <a href={EXTERNAL_LINKS.email} className="font-bold underline">
-            こちら (info@rina-akaboshi.com)
-          </a>
-          までご連絡ください。
-        </p>
-      </div>
+      <p className="text-[13px] lg:text-[20px] text-ink mt-4">
+        ※入会方法でお困りの方は
+        <a href={EXTERNAL_LINKS.email} className="font-bold underline">
+          こちら (info@rina-akaboshi.com)
+        </a>
+        までご連絡ください。
+      </p>
     </section>
   );
 }
