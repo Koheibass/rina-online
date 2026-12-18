@@ -18,12 +18,15 @@ export const COURSES = {
     planName: "♪おとなかまコース",
     price: "980円",
     priceUnit: "/月",
+    /** false にすると「新規受付停止中」表示になり、入会ボタンが無効になる */
+    acceptingNewMembers: false,
   },
   otoManabi: {
     name: "おとまなびコース",
     planName: "♪おとまなびコース",
     price: "3,900円",
     priceUnit: "/月",
+    acceptingNewMembers: true,
   },
 } as const;
 

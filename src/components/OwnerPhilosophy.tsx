@@ -24,7 +24,7 @@ export function OwnerPhilosophy() {
         <div className="mt-4 lg:mt-0 lg:pl-5">
           <div className="text-xl lg:text-2xl text-ink">
             赤星 里奈
-            <span className="font-label italic text-mauve text-base lg:text-xl ml-3">Rina Akaboshi</span>
+            <span className="font-label italic text-mauve-deep text-base lg:text-xl ml-3">Rina Akaboshi</span>
           </div>
           <div className="text-[13px] lg:text-[20px] text-ink leading-relaxed mt-4">
             <p>

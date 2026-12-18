@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { NewsSection } from "@/components/NewsSection";
+import { FeaturesSection } from "@/components/FeaturesSection";
 import { CourseDetail } from "@/components/CourseDetail";
 import { JoinSection } from "@/components/JoinSection";
 import { OwnerPhilosophy } from "@/components/OwnerPhilosophy";
@@ -37,7 +38,7 @@ const otoNakamaFeatures = [
 
 const otoNakamaExtra = (
   <div className="mb-4">
-    <div className="bg-peach font-bold py-1 px-2 rounded inline-block mb-1">
+    <div className="bg-mauve-soft font-bold py-1 px-2 rounded inline-block mb-1">
       他にも例えば…
     </div>
     <p>
@@ -100,7 +101,7 @@ const otoManabiExtra = (
       レッスンご希望の方はぜひご参加ください♪
     </p>
     <div className="mt-4">
-      <div className="bg-lavender text-mauve-deep font-bold py-1 px-2 rounded inline-block mb-1">
+      <div className="bg-sand text-ink font-bold py-1 px-2 rounded inline-block mb-1">
         今後の展開予定は…
       </div>
       <p>
@@ -133,6 +134,7 @@ export default function HomePage() {
       <Hero />
       <main className="grow bg-paper px-4 lg:px-20 py-4 lg:py-8">
         <NewsSection />
+        <FeaturesSection />
 
         <hr className="border-t border-line my-8 lg:my-12" />
 
@@ -155,7 +157,8 @@ export default function HomePage() {
           price={COURSES.otoNakama.price}
           priceUnit={COURSES.otoNakama.priceUnit}
           buttonHref="#join"
-          highlightClass="bg-peach text-ink"
+          highlightClass="bg-mauve-soft text-ink"
+          closed={!COURSES.otoNakama.acceptingNewMembers}
         />
 
         <hr className="border-t border-line my-8 lg:my-12" />
@@ -180,7 +183,8 @@ export default function HomePage() {
           price={COURSES.otoManabi.price}
           priceUnit={COURSES.otoManabi.priceUnit}
           buttonHref="#join"
-          highlightClass="bg-lavender text-mauve-deep"
+          highlightClass="bg-sand text-ink"
+          closed={!COURSES.otoManabi.acceptingNewMembers}
         />
 
         <hr className="border-t border-line my-8 lg:my-12" />

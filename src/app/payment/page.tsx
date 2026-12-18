@@ -33,6 +33,7 @@ export default function PaymentPage() {
                 buttonHref={EXTERNAL_LINKS.squareOtoNakama}
                 buttonText="入会する"
                 external
+                closed={!COURSES.otoNakama.acceptingNewMembers}
               />
             </div>
             <div>
@@ -52,6 +53,7 @@ export default function PaymentPage() {
                 buttonHref={EXTERNAL_LINKS.squareOtoManabi}
                 buttonText="入会する"
                 external
+                closed={!COURSES.otoManabi.acceptingNewMembers}
               />
             </div>
           </div>

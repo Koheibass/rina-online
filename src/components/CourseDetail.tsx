@@ -19,6 +19,7 @@ interface CourseDetailProps {
   priceUnit: string;
   buttonHref: string;
   highlightClass: string;
+  closed?: boolean;
 }
 
 export function CourseDetail({
@@ -34,6 +35,7 @@ export function CourseDetail({
   priceUnit,
   buttonHref,
   highlightClass,
+  closed = false,
 }: CourseDetailProps) {
   return (
     <section className="mb-8 lg:mb-16">
@@ -41,7 +43,7 @@ export function CourseDetail({
       <div>
         <div className="bg-white rounded-2xl shadow-card p-6 lg:p-10 mb-8">
           <h3 className="text-center text-ink mb-6">
-            <div className="text-sm lg:text-base font-bold bg-peach inline-block px-5 py-1.5 rounded-full">
+            <div className="text-sm lg:text-base font-bold bg-mauve-soft inline-block px-5 py-1.5 rounded-full">
               {titleJa}でできること
             </div>
           </h3>
@@ -61,7 +63,7 @@ export function CourseDetail({
 
         <div className="bg-white rounded-2xl shadow-card p-6 lg:p-10 mb-8">
           <h3 className="text-center text-ink mb-6">
-            <div className="text-sm lg:text-base font-bold bg-peach inline-block px-5 py-1.5 rounded-full">
+            <div className="text-sm lg:text-base font-bold bg-mauve-soft inline-block px-5 py-1.5 rounded-full">
               {titleJa}は、こんな方にオススメ！
             </div>
           </h3>
@@ -78,6 +80,7 @@ export function CourseDetail({
           priceUnit={priceUnit}
           buttonHref={buttonHref}
           buttonText="参加する"
+          closed={closed}
         />
       </div>
     </section>

@@ -1,35 +1,41 @@
 @import "tailwindcss";
 
 @utility shadow-soft {
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 0 rgba(72, 60, 64, 0.05);
 }
 
 @utility shadow-card {
-  box-shadow: 0 6px 24px rgba(120, 80, 100, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 6px 24px rgba(72, 60, 64, 0.07), 0 1px 3px rgba(72, 60, 64, 0.04);
 }
 
 @utility shadow-button {
-  box-shadow: 0 4px 14px rgba(150, 80, 106, 0.18);
+  box-shadow: 0 4px 14px rgba(124, 95, 102, 0.22);
 }
 
 @theme inline {
+  /*
+   * ベースパレット（5色）
+   *   #F9F5F1 背景 / #E8D7D7 ピンクベージュ / #A77C85 モーヴ
+   *   #BDA17D ゴールドベージュ / #483C40 文字
+   * それ以外の値は、文字のコントラストを確保するためにこの5色を混ぜて作った濃淡。
+   */
   /* 文字 */
-  --color-ink: #3d3840;
-  --color-ink-soft: #857d86;
-  /* アクセント（くすんだモーヴ） */
-  --color-mauve: #a55f78;
-  --color-mauve-deep: #8e4d66;
-  --color-mauve-soft: #dcc1cb;
+  --color-ink: #483c40;
+  --color-ink-soft: #6b6163; /* ink と背景の中間（日付・補足用） */
+  /* アクセント（モーヴ） */
+  --color-mauve: #a77c85; /* 大きい文字・装飾用 */
+  --color-mauve-deep: #7c5f66; /* 小さい文字・ボタン用（mauve を ink 寄りに） */
+  --color-mauve-soft: #e8d7d7;
+  /* アクセント（ゴールドベージュ） */
+  --color-gold: #bda17d; /* 装飾用（文字には使わない） */
+  --color-sand: #e7dcce; /* gold を背景で薄めたもの */
   /* 背景 */
-  --color-paper: #fffdfa;
-  --color-ivory: #f9f4ec;
-  --color-peach: #fbe9dc;
-  --color-lavender: #ebe8f6;
-  --color-mint: #e4f0ea;
-  --color-blush: #f8eef0;
+  --color-paper: #f9f5f1;
+  --color-ivory: #f0e8e0;
+  --color-blush: #f0e4e3;
   /* 五線・罫線 */
-  --color-staff: #cfc7dc;
-  --color-line: #ece2e0;
+  --color-staff: #d5c3ab;
+  --color-line: #ebdeda;
 
   --font-sans: var(--font-zen-maru), "Hiragino Maru Gothic ProN", sans-serif;
   --font-label: var(--font-cormorant), serif;
@@ -52,7 +58,7 @@ body {
   font-weight: 500;
   font-size: 16px;
   letter-spacing: 0.06em;
-  color: var(--color-mauve);
+  color: var(--color-mauve-deep);
   text-align: center;
   width: 100%;
   display: inline-block;
@@ -65,7 +71,7 @@ body {
   position: absolute;
   top: 50%;
   height: 1px;
-  background-color: var(--color-mauve-soft);
+  background-color: var(--color-staff);
   width: calc(50% - 3.5rem);
 }
 
@@ -84,7 +90,7 @@ body {
   font-weight: 500;
   font-size: 15px;
   letter-spacing: 0.06em;
-  color: var(--color-mauve);
+  color: var(--color-mauve-deep);
   display: block;
   margin-top: 0.25rem;
 }
