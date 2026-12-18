@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { NewsSection } from "@/components/NewsSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
+import { ActivitiesSection } from "@/components/ActivitiesSection";
 import { CourseDetail } from "@/components/CourseDetail";
 import { JoinSection } from "@/components/JoinSection";
 import { OwnerPhilosophy } from "@/components/OwnerPhilosophy";
@@ -135,6 +136,7 @@ export default function HomePage() {
       <main className="grow bg-paper px-4 lg:px-20 py-4 lg:py-8">
         <NewsSection />
         <FeaturesSection />
+        <ActivitiesSection />
 
         <hr className="border-t border-line my-8 lg:my-12" />
 
