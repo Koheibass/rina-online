@@ -23,7 +23,7 @@ export default function PaymentPage() {
                   {COURSES.otoManabi.name}
                 </div>
               </h3>
-              <div className="text-center text-sm lg:text-base text-ink mb-4">
+              <div className="text-center text-[15px] lg:text-base text-ink mb-4">
                 {/* 狭い画面では区切り（inline-block）の間でだけ折り返す */}
                 <span className="inline-block">＼ オフ会でより濃く繋がれる♪</span>
                 <span className="inline-block">学びのコンテンツ多数！／</span>
@@ -45,7 +45,7 @@ export default function PaymentPage() {
                   {COURSES.otoNakama.name}
                 </div>
               </h3>
-              <div className="text-center text-sm lg:text-base text-ink mb-4">
+              <div className="text-center text-[15px] lg:text-base text-ink mb-4">
                 <span className="inline-block">＼ 練習内容などを共有できて</span>
                 <span className="inline-block">モチベーションアップ！ ／</span>
               </div>

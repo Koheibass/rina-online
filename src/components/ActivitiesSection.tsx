@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ActivityTitle } from "./ActivityTitle";
+
 // 本文中の "\u2060"（ワードジョイナー）は、その位置で改行させないための目印
 
 /** 活動内容の本文ブロック: 段落・吹き出し風の一言・講座一覧・注記 */
@@ -8,10 +11,16 @@ type Block =
       type: "lectures";
       /** 開催ペースなど、一覧の上に目立たせて出す情報 */
       schedule: string[];
-      items: { year: string; teacher: string; title: string }[];
+      items: {
+        year: string;
+        teacher: string;
+        /** 先生のプロフィールページ（名前を押すと別タブで開く） */
+        teacherUrl: string;
+        title: string;
+      }[];
     }
   | { type: "note"; text: string }
-  | { type: "announce"; year: string; title: string };
+  | { type: "announce"; year: string; title: string; href: string };
 
 interface Activity {
   title: string;
@@ -26,6 +35,8 @@ interface ActivityGroup {
   /** グループの目印の色（3つの魅力の「学ぶ」「つながる」と揃える） */
   labelClass: string;
   noteClass: string;
+  /** 活動タイトルの下線の色 */
+  underlineClass: string;
   activities: Activity[];
 }
 
@@ -35,6 +46,7 @@ const GROUPS: ActivityGroup[] = [
     labelEn: "Learn",
     labelClass: "bg-sand text-ink",
     noteClass: "text-gold",
+    underlineClass: "decoration-gold",
     activities: [
       {
         title: "プロの講師によるおとまなび限定オンライン講座",
@@ -44,21 +56,33 @@ const GROUPS: ActivityGroup[] = [
           "毎年、各分野の専門家を講師と\u2060してお招きし、メンバーの皆さまのご意見やご要望をもとに、オーナーが講師の先生と直接相談を重ねながら講座を企画しています。",
           "大人になってからも、音楽について体系的に学べる貴重な機会です。",
           // 次年度の講座のお知らせ（目立たせる）
-          { type: "announce", year: "2027", title: "和声で読み解く楽曲分析" },
+          {
+            type: "announce",
+            year: "2027",
+            title: "和声で読み解く楽曲分析",
+            href: "/lectures",
+          },
           {
             type: "lectures",
             schedule: ["月1回", "全12回"],
             items: [
-              { year: "2026", teacher: "北原至先生", title: "西洋音楽史概説" },
+              {
+                year: "2026",
+                teacher: "北原至先生",
+                teacherUrl: "https://note.com/itaru_kitahara/n/n35374dd6c7f8",
+                title: "西洋音楽史概説",
+              },
               {
                 year: "2025",
                 teacher: "山本篤先生",
-                title: "演奏家のための音楽運動学",
+                teacherUrl: "https://mergelabo.com/profile/",
+                title: "演奏者のための音楽運動学",
               },
               {
                 year: "2024",
                 teacher: "大木美穂先生",
-                title: "演奏家のためのメンタルトレーニング",
+                teacherUrl: "https://www.morepiano.info/ja/",
+                title: "演奏者のための メンタルトレーニング",
               },
             ],
           },
@@ -89,6 +113,7 @@ const GROUPS: ActivityGroup[] = [
     labelEn: "Connect",
     labelClass: "bg-mauve-soft text-ink",
     noteClass: "text-mauve",
+    underlineClass: "decoration-mauve",
     activities: [
       {
         title: "日々の練習日記",
@@ -161,17 +186,30 @@ function ActivityBlock({ block }: { block: Block }) {
 
   if (block.type === "announce") {
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl bg-mauve-deep text-white px-5 py-4 lg:px-7 lg:py-5 shadow-button">
-        <span className="self-start sm:self-auto shrink-0 rounded-full bg-white text-mauve-deep px-3 py-0.5 text-[12px] lg:text-[13px] font-bold tracking-[0.15em]">
+      // 帯全体を講座ページへのリンクにする
+      <Link
+        href={block.href}
+        className="group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl bg-mauve-deep text-white px-5 py-4 lg:px-7 lg:py-5 shadow-button no-underline transition-all duration-300 hover:bg-mauve hover:-translate-y-0.5"
+      >
+        <span className="self-start sm:self-auto shrink-0 rounded-full bg-white text-mauve-deep px-3 py-0.5 text-[13px] font-bold tracking-[0.15em]">
           NEW
         </span>
-        <p className="text-[15px] lg:text-[20px] font-bold leading-relaxed tracking-[0.06em]">
+        <p className="flex-1 text-[16px] lg:text-[20px] font-bold leading-relaxed tracking-[0.06em]">
           <span className="font-label italic font-medium text-[20px] lg:text-[26px] mr-1">
             {block.year}
           </span>
           年は「{block.title}」講座に決定！
         </p>
-      </div>
+        <span className="self-end sm:self-auto shrink-0 text-[14px] lg:text-[15px] tracking-[0.1em] whitespace-nowrap">
+          詳しく見る
+          <span
+            aria-hidden="true"
+            className="inline-block ml-1 transition-transform group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </span>
+      </Link>
     );
   }
 
@@ -179,31 +217,42 @@ function ActivityBlock({ block }: { block: Block }) {
     return (
       <div className="bg-white rounded-xl px-5 py-4 lg:px-6">
         <div className="flex flex-wrap items-center gap-2 pb-3 mb-3 border-b border-line">
-          <span className="text-[12px] lg:text-[14px] text-ink-soft mr-1">
+          <span className="text-[14px] text-ink-soft mr-1">
             各講座とも
           </span>
           {block.schedule.map((item) => (
             <span
               key={item}
-              className="rounded-full bg-sand px-3 py-0.5 text-[13px] lg:text-[15px] font-bold text-ink tracking-[0.08em]"
+              className="rounded-full bg-sand px-3 py-0.5 text-[15px] font-bold text-ink tracking-[0.08em]"
             >
               {item}
             </span>
           ))}
         </div>
-        <ul className="space-y-2">
+        {/* 年を左の列に固定し、右に「先生名／講座名」を2段で揃える */}
+        <ul className="divide-y divide-line">
           {block.items.map((item) => (
             <li
               key={item.year}
-              className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5"
+              className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 py-2.5 first:pt-0 last:pb-0"
             >
-              <span className="font-label italic text-mauve text-[18px] lg:text-[20px] leading-none">
+              <span className="font-label italic text-mauve text-[20px] lg:text-[22px] leading-none">
                 {item.year}
               </span>
-              <span>
-                {item.teacher}
-                <span className="font-bold">「{item.title}」</span>
-              </span>
+              <div className="leading-relaxed">
+                <div className="text-[13px] lg:text-[14px] text-ink-soft">
+                  <a
+                    href={item.teacherUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-mauve-deep underline decoration-mauve-soft decoration-1 underline-offset-4 hover:decoration-mauve transition-colors"
+                  >
+                    {item.teacher}
+                  </a>
+                </div>
+                {/* 「」の余白ぶん左に寄せて先生名と頭を揃え、2行目以降は「の内側から始める */}
+                <div className="font-bold -ml-[0.5em] pl-[1em] -indent-[1em]">「{item.title}」</div>
+              </div>
             </li>
           ))}
         </ul>
@@ -212,7 +261,7 @@ function ActivityBlock({ block }: { block: Block }) {
   }
 
   return (
-    <p className="text-[12px] lg:text-[14px] text-ink-soft">{block.text}</p>
+    <p className="text-[14px] text-ink-soft">{block.text}</p>
   );
 }
 
@@ -220,13 +269,16 @@ export function ActivitiesSection() {
   return (
     <section className="mb-8">
       <div className="bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-ink mb-4 lg:mb-6">
+        <h3
+          id="activities"
+          className="text-center text-ink mb-4 lg:mb-6 scroll-mt-20"
+        >
           <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
             充実した活動内容
           </div>
           <div className="section-subtitle">Activities</div>
         </h3>
-        <p className="text-center text-[14px] lg:text-[18px] font-bold text-mauve-deep mb-8 lg:mb-12">
+        <p className="text-center text-[15px] lg:text-[18px] font-bold text-mauve-deep mb-8 lg:mb-12">
           音楽の楽しみ方が、もっと広がる。
         </p>
 
@@ -235,11 +287,11 @@ export function ActivitiesSection() {
             <div key={group.label}>
               <h4 className="flex items-center gap-4 mb-5 lg:mb-6">
                 <span
-                  className={`${group.labelClass} inline-block rounded-full px-5 py-1.5 text-[15px] lg:text-[20px] font-bold tracking-[0.15em]`}
+                  className={`${group.labelClass} inline-block rounded-full px-5 py-1.5 text-[16px] lg:text-[20px] font-bold tracking-[0.15em]`}
                 >
                   {group.label}
                 </span>
-                <span className="font-label italic text-mauve-deep text-[14px] lg:text-[16px]">
+                <span className="font-label italic text-mauve-deep text-[15px] lg:text-[16px]">
                   {group.labelEn}
                 </span>
                 <span aria-hidden="true" className="flex-1 h-px bg-line" />
@@ -251,16 +303,13 @@ export function ActivitiesSection() {
                     key={activity.title}
                     className={`bg-paper rounded-2xl p-5 lg:p-7 text-ink ${activity.wide ? "lg:col-span-2" : ""}`}
                   >
-                    <h5 className="flex items-start gap-2 text-[15px] lg:text-[19px] font-bold leading-snug mb-3 lg:mb-4">
-                      <span
-                        aria-hidden="true"
-                        className={`${group.noteClass} shrink-0`}
-                      >
-                        ♪
-                      </span>
-                      <span>{activity.title}</span>
-                    </h5>
-                    <div className="space-y-3 text-[13px] lg:text-[16px] leading-loose">
+                    <ActivityTitle
+                      noteClass={group.noteClass}
+                      underlineClass={group.underlineClass}
+                    >
+                      {activity.title}
+                    </ActivityTitle>
+                    <div className="space-y-3 text-[15px] lg:text-[16px] leading-loose">
                       {activity.blocks.map((block, i) => (
                         <ActivityBlock key={i} block={block} />
                       ))}
@@ -272,15 +321,17 @@ export function ActivitiesSection() {
           ))}
         </div>
 
-        <div className="mt-10 lg:mt-14 text-center text-[13px] lg:text-[16px] text-ink leading-loose space-y-2 [word-break:auto-phrase]">
+        <div className="mt-10 lg:mt-14 text-center text-[15px] lg:text-[16px] text-ink leading-loose space-y-2 [word-break:auto-phrase]">
           <p>そのほかにも、さまざまな交流の場をご用意しています。</p>
           <p>
             積極的に活動に参加するのも、
             <br className="lg:hidden" />
             講座を楽しんだり、仲間の投稿を眺めたりしながら過ごすのも自由です。
           </p>
-          <p className="pt-2 text-[15px] lg:text-[20px] font-bold text-mauve-deep">
-            あなたらしい楽しみ方を、ぜひ見つけてください。
+          <p className="pt-2 text-[16px] lg:text-[20px] font-bold text-mauve-deep">
+            あなたらしい楽しみ方を、
+            <br className="lg:hidden" />
+            ぜひ見つけてください。
           </p>
         </div>
       </div>

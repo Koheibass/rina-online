@@ -30,9 +30,9 @@
   --color-gold: #bda17d; /* 装飾用（文字には使わない） */
   --color-sand: #e7dcce; /* gold を背景で薄めたもの */
   /* 背景 */
-  --color-paper: #f9f5f1;
-  --color-ivory: #f0e8e0;
-  --color-blush: #f0e4e3;
+  --color-paper: #fcfaf7;
+  --color-ivory: #f6f0ea;
+  --color-blush: #f7eeed;
   /* 五線・罫線 */
   --color-staff: #d5c3ab;
   --color-line: #ebdeda;

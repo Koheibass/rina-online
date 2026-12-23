@@ -10,7 +10,7 @@ const ABOUT_PARAGRAPHS = [
     "おといのちオンラインは、",
     "sp:クラシック音楽を愛する人々が出会い、",
     "互いの個性や価値観を尊重しながら、",
-    "sp:音楽の楽しさを分かち合える",
+    "音楽の楽しさを分かち合える",
     "sp:会員制コミュニティです。",
   ],
   [
@@ -46,11 +46,11 @@ export function NewsSection() {
       <div className="relative z-10 -mt-8 lg:-mt-16 bg-white rounded-2xl shadow-card p-6 lg:p-10">
         <h3 className="text-center text-ink mb-6 lg:mb-8">
           <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
-            こんなことはありませんか？
+            こんなことは ありませんか？
           </div>
           <div className="section-subtitle">For Music Lovers</div>
         </h3>
-        <ul className="mx-auto w-fit max-w-full [word-break:auto-phrase] space-y-3 lg:space-y-4 text-[13px] lg:text-[18px] text-ink leading-relaxed">
+        <ul className="mx-auto w-fit max-w-full [word-break:auto-phrase] space-y-3 lg:space-y-4 text-[15px] lg:text-[18px] text-ink leading-relaxed">
           {CONCERNS.map((concern) => (
             <li key={concern} className="flex items-start gap-3">
               <span
@@ -64,26 +64,36 @@ export function NewsSection() {
           ))}
         </ul>
         <div className="mt-8 lg:mt-10 text-center text-ink leading-loose">
-          <p className="text-[13px] lg:text-[18px]">ひとつでも当てはまる方へ。</p>
-          <p className="mt-2 text-[15px] lg:text-[22px] font-bold text-mauve-deep">
-            おといのちオンラインで、
+          <p className="text-[15px] lg:text-[18px]">ひとつでも当てはまる方へ。</p>
+          <p className="mt-3 lg:mt-4 text-[18px] lg:text-[26px] font-bold text-mauve-deep leading-[1.9] tracking-[0.08em]">
+            {/* 3つのまとまりの途中では改行せず、折り返すときはまとまりの切れ目で改行する */}
+            <span className="inline-block">おといのちオンラインで、</span>
             <br className="sm:hidden" />
-            音楽のある日々を
+            <span className="inline-block">
+              {/* マーカー風の下線 */}
+              <span className="text-[1.15em] bg-[linear-gradient(transparent_62%,var(--color-sand)_62%)] px-1">
+                音楽のある日々
+              </span>
+              を
+            </span>
             <br className="sm:hidden" />
-            もっと楽しんでみませんか？
+            <span className="inline-block">もっと楽しんでみませんか？</span>
           </p>
         </div>
       </div>
 
       {/* About */}
       <div className="mt-10 bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-ink mb-6 lg:mb-8">
+        <h3
+          id="about"
+          className="text-center text-ink mb-6 lg:mb-8 scroll-mt-20"
+        >
           <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
             おといのちオンラインとは
           </div>
           <div className="section-subtitle">About</div>
         </h3>
-        <div className="text-center text-[13px] lg:text-[18px] text-ink leading-loose space-y-5 lg:space-y-6 [word-break:auto-phrase]">
+        <div className="text-center text-[15px] lg:text-[18px] text-ink leading-loose space-y-5 lg:space-y-6 [word-break:auto-phrase]">
           {ABOUT_PARAGRAPHS.map((lines) => (
             <p key={lines.join("")}>
               {lines.map((line, i) => (

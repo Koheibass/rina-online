@@ -41,7 +41,7 @@ export default async function NewsPage({
         <h1 className="text-lg lg:text-2xl font-bold text-ink mb-2">
           {article.title}
         </h1>
-        <div className="text-sm text-ink-soft mb-4">
+        <div className="text-[14px] lg:text-sm text-ink-soft mb-4">
           {date} <small>({day})</small>
         </div>
         {article.image && (
@@ -54,7 +54,7 @@ export default async function NewsPage({
           />
         )}
         <hr className="border-line mb-4" />
-        <div className="text-[13px] lg:text-[15px] text-ink whitespace-pre-line leading-relaxed">
+        <div className="text-[15px] text-ink whitespace-pre-line leading-relaxed">
           {article.content}
         </div>
       </div>

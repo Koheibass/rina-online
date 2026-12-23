@@ -30,7 +30,7 @@ export function PriceBox({
     <div className="px-4 lg:px-8 py-6 my-8 text-ink bg-ivory rounded-2xl shadow-card">
       {!closed && badge && (
         <div className="text-center mb-3">
-          <span className="inline-block max-w-full text-xs lg:text-sm font-bold text-white bg-mauve-deep px-4 py-1 rounded-2xl tracking-[0.06em] leading-relaxed">
+          <span className="inline-block max-w-full text-[13px] lg:text-sm font-bold text-white bg-mauve-deep px-4 py-1 rounded-2xl tracking-[0.06em] leading-relaxed">
             {badge.map((part) => (
               <span key={part} className="inline-block">
                 {part}
@@ -41,7 +41,7 @@ export function PriceBox({
       )}
       {closed && (
         <div className="text-center mb-3">
-          <span className="inline-block text-xs lg:text-sm font-bold text-white bg-ink-soft px-4 py-1 rounded-full tracking-[0.1em]">
+          <span className="inline-block text-[13px] lg:text-sm font-bold text-white bg-ink-soft px-4 py-1 rounded-full tracking-[0.1em]">
             新規受付停止中
           </span>
         </div>
@@ -67,7 +67,7 @@ export function PriceBox({
             >
               受付停止中
             </span>
-            <p className="mt-3 text-xs lg:text-sm text-ink leading-relaxed [word-break:auto-phrase] text-balance">
+            <p className="mt-3 text-[14px] lg:text-sm text-ink leading-relaxed [word-break:auto-phrase] text-balance">
               現在、こちらのコースは新規のご入会受付を停止しております。
               <br />
               既にご入会中の方は引き続きご利用いただけます。

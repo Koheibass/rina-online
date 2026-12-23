@@ -30,9 +30,12 @@ export const COURSES = {
 } as const;
 
 export const NAV_ITEMS = [
-  // ページ上の並び順に合わせる
-  { href: "#thought", label: "オーナーの想い" },
-  { href: "#membership", label: "コース・料金" },
-  { href: "#join", label: "ご入会までの流れ" },
-  { href: "#notes", label: "注意事項" },
+  // 基本はページ上の並び順。ただし「コース・料金」は見つけやすいよう前に出している
+  // （"/#..." にして、トップ以外のページからも飛べるようにする）
+  { href: "/#about", label: "おといのちオンラインとは" },
+  { href: "/#activities", label: "活動内容" },
+  { href: "/#membership", label: "コース・料金" },
+  { href: "/#thought", label: "オーナーの想い" },
+  { href: "/#join", label: "ご入会までの流れ" },
+  { href: "/#notes", label: "注意事項" },
 ] as const;

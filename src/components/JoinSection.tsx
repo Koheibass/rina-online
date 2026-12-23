@@ -4,18 +4,27 @@ import { StepBox } from "./StepBox";
 import { PillButton } from "./PillButton";
 import { EXTERNAL_LINKS } from "@/lib/constants";
 
+/** スマホだけ改行する（PCでは文章を続けて表示） */
+function SpBr() {
+  return <br className="lg:hidden" />;
+}
+
+/** 各ステップの本文（段落ごとに少し間をあける） */
+const BODY_CLASS =
+  "space-y-4 text-[15px] lg:text-[20px] text-ink leading-[1.9]";
+
 export function JoinSection() {
   return (
     <section className="mb-8 lg:mb-16">
       <SectionTitle title="ご入会までの流れ" subtitle="Flow" id="join" />
 
       <StepBox title="Step1 Discord登録">
-        <p className="text-[13px] lg:text-[20px] text-ink">
-          Discordアプリをダウンロード
-        </p>
-        <div className="my-2 text-[13px] lg:text-[20px] text-ink">
-          <div className="flex items-center gap-2 mb-2">
-            　iOSの方→
+        <div className={BODY_CLASS}>
+          <p>Discordアプリをダウンロード</p>
+
+          {/* ラベルの幅を揃えて、ストアのボタンを縦に並べる */}
+          <div className="grid grid-cols-[auto_auto] justify-start items-center gap-x-3 gap-y-3 pl-2">
+            <span>iOSの方 →</span>
             <a href={EXTERNAL_LINKS.iosApp} target="_blank" rel="noopener noreferrer">
               <Image
                 src="/images/ioswhite.svg"
@@ -25,9 +34,7 @@ export function JoinSection() {
                 className="h-8 w-auto"
               />
             </a>
-          </div>
-          <div className="flex items-center gap-2 mb-2">
-            　Androidの方→
+            <span>Androidの方 →</span>
             <a href={EXTERNAL_LINKS.androidApp} target="_blank" rel="noopener noreferrer">
               <Image
                 src="/images/google-play-badge.png"
@@ -38,15 +45,23 @@ export function JoinSection() {
               />
             </a>
           </div>
+
+          <p>
+            ダウンロード後、
+            <SpBr />
+            以下のボタンよりアクセスし、
+            <SpBr />
+            Discordにログイン、
+            <SpBr />
+            または会員登録をお願いします。
+          </p>
+          <p className="font-bold text-mauve-deep">
+            ※必ず以下のリンクから
+            <SpBr />
+            アクセスしてください。
+          </p>
         </div>
-        <p className="text-[13px] lg:text-[20px] text-ink mt-4">
-          ダウンロード後、以下のボタンよりアクセスし、Discordにログイン、
-          または会員登録をお願いします。
-          <br />
-          <br />
-          ※必ず以下のリンクからアクセスしてください。
-        </p>
-        <div className="text-center mt-4">
+        <div className="text-center mt-6">
           <PillButton href={EXTERNAL_LINKS.discord} external>
             こちらから
           </PillButton>
@@ -54,32 +69,65 @@ export function JoinSection() {
       </StepBox>
 
       <StepBox title="Step2 お支払い">
-        <p className="text-[13px] lg:text-[20px] text-ink">
-          以下のボタンより、お支払い手続きをお願いします。
-          <br />
-          その際に、必ず氏名（姓名）を入力してください。
-          （このあとお名前が必要になります）
-        </p>
-        <div className="text-center mt-4">
+        <div className={BODY_CLASS}>
+          <p>
+            以下のボタンより、
+            <SpBr />
+            お支払い手続きをお願いします。
+          </p>
+          <p>
+            その際に、
+            <span className="font-bold text-mauve-deep">
+              必ず
+              <SpBr />
+              氏名（姓名）を入力
+            </span>
+            してください。
+            <br />
+            <span className="text-[14px] lg:text-[18px] text-ink-soft">
+              （このあとお名前が必要になります）
+            </span>
+          </p>
+        </div>
+        <div className="text-center mt-6">
           <PillButton href="/payment">お支払いへ</PillButton>
         </div>
       </StepBox>
 
       <StepBox title="Step3 DM送信">
-        <p className="text-[13px] lg:text-[20px] text-ink">
-          お支払い時にご入力いただいたお名前を、あかぼしりな宛にDiscord内のDMで必ず送信してください。
-          <br />
-          その後24時間以内に、ご参加可能となります。
-          <br />
-          ぜひ最初は自己紹介からお気軽に書き込んでみてください♪
-        </p>
+        <div className={BODY_CLASS}>
+          <p>
+            お支払い時にご入力いただいた
+            <SpBr />
+            お名前を、あかぼしりな宛に
+            <SpBr />
+            Discord内のDMで
+            <SpBr />
+            <span className="font-bold text-mauve-deep">
+              必ず送信
+            </span>
+            してください。
+          </p>
+          <p>
+            その後24時間以内に、
+            <SpBr />
+            ご参加可能となります。
+          </p>
+          <p>
+            ぜひ最初は自己紹介から
+            <SpBr />
+            お気軽に書き込んでみてください♪
+          </p>
+        </div>
       </StepBox>
 
-      <p className="text-[13px] lg:text-[20px] text-ink mt-4">
+      <p className="text-center text-[15px] lg:text-[20px] text-ink leading-[1.9] mt-4">
         ※入会方法でお困りの方は
+        <SpBr />
         <a href={EXTERNAL_LINKS.email} className="font-bold underline">
           こちら (info@rina-akaboshi.com)
         </a>
+        <SpBr />
         までご連絡ください。
       </p>
     </section>

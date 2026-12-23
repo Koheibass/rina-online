@@ -20,7 +20,7 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-ivory">
       <div className="max-w-5xl mx-auto px-6 pt-10 lg:pt-16 pb-16 lg:pb-24 text-center">
-        <p className="fade-up font-label text-mauve-deep text-[12px] lg:text-[14px] tracking-[0.35em] uppercase">
+        <p className="fade-up font-label text-mauve-deep text-[13px] lg:text-[14px] tracking-[0.35em] uppercase">
           For Classical Music Lovers
         </p>
 
@@ -98,7 +98,7 @@ export function Hero() {
         />
 
         <div
-          className="fade-up mt-7 lg:mt-9 space-y-5 lg:space-y-6 text-ink text-[13px] lg:text-[15px] leading-[2.2] tracking-[0.08em] text-center"
+          className="fade-up mt-7 lg:mt-9 space-y-5 lg:space-y-6 text-ink text-[15px] leading-[2.2] tracking-[0.08em] text-center"
           style={{ animationDelay: "0.9s" }}
         >
           <p className="text-[18px] lg:text-[24px] font-bold leading-[1.9] tracking-[0.12em]">

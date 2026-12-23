@@ -41,14 +41,14 @@ export function MembershipSection() {
             </h4>
             <p className="mt-2 font-extrabold text-[32px] lg:text-[44px] leading-none text-mauve-deep">
               {course.price}
-              <span className="ml-1 text-[14px] lg:text-[18px] font-bold text-ink">
+              <span className="ml-1 text-[15px] lg:text-[18px] font-bold text-ink">
                 {course.priceUnit}
               </span>
             </p>
           </div>
 
           {/* できること */}
-          <ul className="px-6 py-6 lg:px-10 lg:py-8 space-y-3 text-[13px] lg:text-[16px] leading-relaxed [word-break:auto-phrase]">
+          <ul className="px-6 py-6 lg:px-10 lg:py-8 space-y-3 text-[15px] lg:text-[16px] leading-relaxed [word-break:auto-phrase]">
             {BENEFITS.map((item) => (
               <li key={item.text} className="flex items-start gap-3">
                 <span
@@ -72,7 +72,7 @@ export function MembershipSection() {
           {/* 入会ボタン（入会までの流れへ） */}
           <div className="px-4 sm:px-6 pb-8 lg:pb-10 text-center">
             <PillButton href="#join">おとまなびに入会する</PillButton>
-            <p className="mt-4 text-[12px] lg:text-[14px] text-ink-soft">
+            <p className="mt-4 text-[14px] text-ink-soft">
               初心者・独学の方も歓迎いたします。
             </p>
           </div>
