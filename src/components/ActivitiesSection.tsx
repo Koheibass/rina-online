@@ -269,7 +269,10 @@ export function ActivitiesSection() {
   return (
     <section className="mb-8">
       <div className="bg-white rounded-2xl shadow-card p-6 lg:p-10">
-        <h3 className="text-center text-ink mb-4 lg:mb-6">
+        <h3
+          id="activities"
+          className="text-center text-ink mb-4 lg:mb-6 scroll-mt-20"
+        >
           <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
             充実した活動内容
           </div>
