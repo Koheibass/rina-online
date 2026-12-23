@@ -1,4 +1,5 @@
-import { GrowOnScroll } from "./GrowOnScroll";
+import Link from "next/link";
+import { ActivityTitle } from "./ActivityTitle";
 
 // 本文中の "\u2060"（ワードジョイナー）は、その位置で改行させないための目印
 
@@ -19,7 +20,7 @@ type Block =
       }[];
     }
   | { type: "note"; text: string }
-  | { type: "announce"; year: string; title: string };
+  | { type: "announce"; year: string; title: string; href: string };
 
 interface Activity {
   title: string;
@@ -55,7 +56,12 @@ const GROUPS: ActivityGroup[] = [
           "毎年、各分野の専門家を講師と\u2060してお招きし、メンバーの皆さまのご意見やご要望をもとに、オーナーが講師の先生と直接相談を重ねながら講座を企画しています。",
           "大人になってからも、音楽について体系的に学べる貴重な機会です。",
           // 次年度の講座のお知らせ（目立たせる）
-          { type: "announce", year: "2027", title: "和声で読み解く楽曲分析" },
+          {
+            type: "announce",
+            year: "2027",
+            title: "和声で読み解く楽曲分析",
+            href: "/lectures",
+          },
           {
             type: "lectures",
             schedule: ["月1回", "全12回"],
@@ -70,13 +76,13 @@ const GROUPS: ActivityGroup[] = [
                 year: "2025",
                 teacher: "山本篤先生",
                 teacherUrl: "https://mergelabo.com/profile/",
-                title: "演奏家のための音楽運動学",
+                title: "演奏者のための音楽運動学",
               },
               {
                 year: "2024",
                 teacher: "大木美穂先生",
                 teacherUrl: "https://www.morepiano.info/ja/",
-                title: "演奏家のための メンタルトレーニング",
+                title: "演奏者のための メンタルトレーニング",
               },
             ],
           },
@@ -180,17 +186,30 @@ function ActivityBlock({ block }: { block: Block }) {
 
   if (block.type === "announce") {
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl bg-mauve-deep text-white px-5 py-4 lg:px-7 lg:py-5 shadow-button">
+      // 帯全体を講座ページへのリンクにする
+      <Link
+        href={block.href}
+        className="group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl bg-mauve-deep text-white px-5 py-4 lg:px-7 lg:py-5 shadow-button no-underline transition-all duration-300 hover:bg-mauve hover:-translate-y-0.5"
+      >
         <span className="self-start sm:self-auto shrink-0 rounded-full bg-white text-mauve-deep px-3 py-0.5 text-[13px] font-bold tracking-[0.15em]">
           NEW
         </span>
-        <p className="text-[16px] lg:text-[20px] font-bold leading-relaxed tracking-[0.06em]">
+        <p className="flex-1 text-[16px] lg:text-[20px] font-bold leading-relaxed tracking-[0.06em]">
           <span className="font-label italic font-medium text-[20px] lg:text-[26px] mr-1">
             {block.year}
           </span>
           年は「{block.title}」講座に決定！
         </p>
-      </div>
+        <span className="self-end sm:self-auto shrink-0 text-[14px] lg:text-[15px] tracking-[0.1em] whitespace-nowrap">
+          詳しく見る
+          <span
+            aria-hidden="true"
+            className="inline-block ml-1 transition-transform group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </span>
+      </Link>
     );
   }
 
@@ -281,19 +300,12 @@ export function ActivitiesSection() {
                     key={activity.title}
                     className={`bg-paper rounded-2xl p-5 lg:p-7 text-ink ${activity.wide ? "lg:col-span-2" : ""}`}
                   >
-                    <h5 className="flex items-start gap-2 text-[16px] lg:text-[19px] font-bold leading-[1.8] mb-3 lg:mb-4">
-                      <span
-                        aria-hidden="true"
-                        className={`${group.noteClass} shrink-0`}
-                      >
-                        ♪
-                      </span>
-                      <GrowOnScroll
-                        className={`${group.underlineClass} underline decoration-2 underline-offset-[6px]`}
-                      >
-                        {activity.title}
-                      </GrowOnScroll>
-                    </h5>
+                    <ActivityTitle
+                      noteClass={group.noteClass}
+                      underlineClass={group.underlineClass}
+                    >
+                      {activity.title}
+                    </ActivityTitle>
                     <div className="space-y-3 text-[15px] lg:text-[16px] leading-loose">
                       {activity.blocks.map((block, i) => (
                         <ActivityBlock key={i} block={block} />

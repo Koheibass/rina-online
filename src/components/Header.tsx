@@ -18,12 +18,12 @@ export function Header() {
         </div>
         <div className="flex items-center justify-end">
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-ink text-[14px] tracking-[0.12em] no-underline hover:text-mauve-deep transition-colors"
+                className="whitespace-nowrap text-ink text-[14px] tracking-[0.12em] no-underline hover:text-mauve-deep transition-colors"
               >
                 {item.label}
               </a>
