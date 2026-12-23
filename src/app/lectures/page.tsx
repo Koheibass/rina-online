@@ -118,6 +118,23 @@ function LectureHeader({
 }
 
 /** 講座の紹介文（キャッチ + 段落） */
+/** 文中の **〜** を、大きめの太字＋マーカー風の下線で強調して表示する */
+function Emphasized({ text }: { text: string }) {
+  return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
+    // split の結果は「通常, 強調, 通常, …」の順に並ぶ
+    i % 2 === 1 ? (
+      <span
+        key={i}
+        className="text-[1.15em] font-bold text-mauve-deep bg-[linear-gradient(transparent_62%,var(--color-sand)_62%)] px-0.5"
+      >
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function LectureIntro({ lecture }: { lecture: Lecture }) {
   return (
     <div className="mt-6 lg:mt-8 [word-break:auto-phrase]">
@@ -126,7 +143,9 @@ function LectureIntro({ lecture }: { lecture: Lecture }) {
       </p>
       <div className="mt-4 space-y-3 text-[15px] lg:text-[17px] text-ink leading-[1.9]">
         {lecture.description.map((p) => (
-          <p key={p}>{p}</p>
+          <p key={p}>
+            <Emphasized text={p} />
+          </p>
         ))}
       </div>
     </div>
