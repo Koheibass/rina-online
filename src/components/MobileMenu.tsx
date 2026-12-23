@@ -37,7 +37,7 @@ export function MobileMenu() {
       <ul
         id="mobile-menu"
         inert={!isOpen}
-        className={`fixed top-14 right-0 w-full bg-white/95 transition-transform duration-300 z-50 list-none p-0 m-0 shadow-md ${
+        className={`fixed top-14 right-0 w-full bg-white transition-transform duration-300 z-50 list-none p-0 m-0 shadow-md ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

@@ -4,7 +4,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
   return (
-    <nav className="sticky top-0 z-10 w-full bg-white/95 border-b border-line">
+    <nav className="sticky top-0 z-40 w-full bg-white border-b border-line">
       <div className="flex items-center h-14 lg:h-16 px-4 lg:px-10">
         <div className="flex-1">
           <Link href="/" className="inline-flex flex-col leading-none no-underline">
