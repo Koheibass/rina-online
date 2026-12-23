@@ -65,10 +65,14 @@ export function NewsSection() {
         </ul>
         <div className="mt-8 lg:mt-10 text-center text-ink leading-loose">
           <p className="text-[15px] lg:text-[18px]">ひとつでも当てはまる方へ。</p>
-          <p className="mt-2 text-[16px] lg:text-[22px] font-bold text-mauve-deep">
+          <p className="mt-3 lg:mt-4 text-[18px] lg:text-[26px] font-bold text-mauve-deep leading-[1.9] tracking-[0.08em]">
             おといのちオンラインで、
             <br className="sm:hidden" />
-            音楽のある日々を
+            {/* マーカー風の下線 */}
+            <span className="bg-[linear-gradient(transparent_62%,var(--color-sand)_62%)] px-1">
+              音楽のある日々
+            </span>
+            を
             <br className="sm:hidden" />
             もっと楽しんでみませんか？
           </p>

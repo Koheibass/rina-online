@@ -19,7 +19,8 @@ const VOICES = [
     ],
     source: {
       who: "おとまなびメンバー",
-      note: "大人になってからピアノを再開いただいたご感想より一部抜粋",
+      // 行ごとに改行して表示
+      noteLines: ["（大人になってからピアノを再開）", "いただいたご感想より一部抜粋"],
     },
   },
 ];
@@ -73,10 +74,15 @@ export function VoicesSection() {
 
               <figcaption className="mt-6 lg:mt-8 text-right text-[14px] text-ink-soft">
                 — {voice.source.who}
-                {/* スマホでは出典を2行に分ける */}
-                <span className="hidden sm:inline"> ／ </span>
-                <br className="sm:hidden" />
-                {voice.source.note}
+                {/* 「／」のあとはスマホのみ改行（PCは続けて表示） */}
+                <span> ／ </span>
+                <br className="lg:hidden" />
+                {voice.source.noteLines.map((line, i) => (
+                  <Fragment key={line}>
+                    {i > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
               </figcaption>
             </figure>
           ))}

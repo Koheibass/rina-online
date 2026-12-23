@@ -1,3 +1,5 @@
+import { GrowOnScroll } from "./GrowOnScroll";
+
 // 本文中の "\u2060"（ワードジョイナー）は、その位置で改行させないための目印
 
 /** 活動内容の本文ブロック: 段落・吹き出し風の一言・講座一覧・注記 */
@@ -8,7 +10,13 @@ type Block =
       type: "lectures";
       /** 開催ペースなど、一覧の上に目立たせて出す情報 */
       schedule: string[];
-      items: { year: string; teacher: string; title: string }[];
+      items: {
+        year: string;
+        teacher: string;
+        /** 先生のプロフィールページ（名前を押すと別タブで開く） */
+        teacherUrl: string;
+        title: string;
+      }[];
     }
   | { type: "note"; text: string }
   | { type: "announce"; year: string; title: string };
@@ -26,6 +34,8 @@ interface ActivityGroup {
   /** グループの目印の色（3つの魅力の「学ぶ」「つながる」と揃える） */
   labelClass: string;
   noteClass: string;
+  /** 活動タイトルの下線の色 */
+  underlineClass: string;
   activities: Activity[];
 }
 
@@ -35,6 +45,7 @@ const GROUPS: ActivityGroup[] = [
     labelEn: "Learn",
     labelClass: "bg-sand text-ink",
     noteClass: "text-gold",
+    underlineClass: "decoration-gold",
     activities: [
       {
         title: "プロの講師によるおとまなび限定オンライン講座",
@@ -49,16 +60,23 @@ const GROUPS: ActivityGroup[] = [
             type: "lectures",
             schedule: ["月1回", "全12回"],
             items: [
-              { year: "2026", teacher: "北原至先生", title: "西洋音楽史概説" },
+              {
+                year: "2026",
+                teacher: "北原至先生",
+                teacherUrl: "https://note.com/itaru_kitahara/n/n35374dd6c7f8",
+                title: "西洋音楽史概説",
+              },
               {
                 year: "2025",
                 teacher: "山本篤先生",
+                teacherUrl: "https://mergelabo.com/profile/",
                 title: "演奏家のための音楽運動学",
               },
               {
                 year: "2024",
                 teacher: "大木美穂先生",
-                title: "演奏家のためのメンタルトレーニング",
+                teacherUrl: "https://www.morepiano.info/ja/",
+                title: "演奏家のための メンタルトレーニング",
               },
             ],
           },
@@ -89,6 +107,7 @@ const GROUPS: ActivityGroup[] = [
     labelEn: "Connect",
     labelClass: "bg-mauve-soft text-ink",
     noteClass: "text-mauve",
+    underlineClass: "decoration-mauve",
     activities: [
       {
         title: "日々の練習日記",
@@ -191,19 +210,30 @@ function ActivityBlock({ block }: { block: Block }) {
             </span>
           ))}
         </div>
-        <ul className="space-y-2">
+        {/* 年を左の列に固定し、右に「先生名／講座名」を2段で揃える */}
+        <ul className="divide-y divide-line">
           {block.items.map((item) => (
             <li
               key={item.year}
-              className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5"
+              className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 py-2.5 first:pt-0 last:pb-0"
             >
-              <span className="font-label italic text-mauve text-[18px] lg:text-[20px] leading-none">
+              <span className="font-label italic text-mauve text-[20px] lg:text-[22px] leading-none">
                 {item.year}
               </span>
-              <span>
-                {item.teacher}
-                <span className="font-bold">「{item.title}」</span>
-              </span>
+              <div className="leading-relaxed">
+                <div className="text-[13px] lg:text-[14px] text-ink-soft">
+                  <a
+                    href={item.teacherUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-mauve-deep underline decoration-mauve-soft decoration-1 underline-offset-4 hover:decoration-mauve transition-colors"
+                  >
+                    {item.teacher}
+                  </a>
+                </div>
+                {/* 「」の余白ぶん左に寄せて先生名と頭を揃え、2行目以降は「の内側から始める */}
+                <div className="font-bold -ml-[0.5em] pl-[1em] -indent-[1em]">「{item.title}」</div>
+              </div>
             </li>
           ))}
         </ul>
@@ -251,14 +281,18 @@ export function ActivitiesSection() {
                     key={activity.title}
                     className={`bg-paper rounded-2xl p-5 lg:p-7 text-ink ${activity.wide ? "lg:col-span-2" : ""}`}
                   >
-                    <h5 className="flex items-start gap-2 text-[16px] lg:text-[19px] font-bold leading-snug mb-3 lg:mb-4">
+                    <h5 className="flex items-start gap-2 text-[16px] lg:text-[19px] font-bold leading-[1.8] mb-3 lg:mb-4">
                       <span
                         aria-hidden="true"
                         className={`${group.noteClass} shrink-0`}
                       >
                         ♪
                       </span>
-                      <span>{activity.title}</span>
+                      <GrowOnScroll
+                        className={`${group.underlineClass} underline decoration-2 underline-offset-[6px]`}
+                      >
+                        {activity.title}
+                      </GrowOnScroll>
                     </h5>
                     <div className="space-y-3 text-[15px] lg:text-[16px] leading-loose">
                       {activity.blocks.map((block, i) => (
@@ -280,7 +314,9 @@ export function ActivitiesSection() {
             講座を楽しんだり、仲間の投稿を眺めたりしながら過ごすのも自由です。
           </p>
           <p className="pt-2 text-[16px] lg:text-[20px] font-bold text-mauve-deep">
-            あなたらしい楽しみ方を、ぜひ見つけてください。
+            あなたらしい楽しみ方を、
+            <br className="lg:hidden" />
+            ぜひ見つけてください。
           </p>
         </div>
       </div>
