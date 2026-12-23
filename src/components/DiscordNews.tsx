@@ -39,7 +39,7 @@ export default function DiscordNews() {
   if (loading) {
     return (
       <div className="mt-4 mb-6 flex justify-center py-8">
-        <p className="text-ink-soft text-[13px] lg:text-[18px]">読み込み中...</p>
+        <p className="text-ink-soft text-[15px] lg:text-[18px]">読み込み中...</p>
       </div>
     )
   }
@@ -65,15 +65,15 @@ export default function DiscordNews() {
                 className="w-6 h-6 lg:w-8 lg:h-8 rounded-full"
               />
             )}
-            <span className="text-ink font-bold text-[12px] lg:text-[16px]">
+            <span className="text-ink font-bold text-[13px] lg:text-[16px]">
               {msg.author.name}
             </span>
-            <span className="text-ink-soft text-[10px] lg:text-[13px]">
+            <span className="text-ink-soft text-[12px] lg:text-[13px]">
               {formatDate(msg.timestamp)}
             </span>
           </div>
           {msg.content && (
-            <p className="text-ink text-[13px] lg:text-[18px] leading-relaxed whitespace-pre-wrap">
+            <p className="text-ink text-[15px] lg:text-[18px] leading-relaxed whitespace-pre-wrap">
               {msg.content}
             </p>
           )}

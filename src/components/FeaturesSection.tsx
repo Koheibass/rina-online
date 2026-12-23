@@ -105,7 +105,7 @@ export function FeaturesSection() {
                   </h4>
                 </div>
                 <div aria-hidden="true" className="mx-auto sm:mx-0 my-4 w-10 h-px bg-gold" />
-                <p className="text-[14px] lg:text-[16px] font-bold text-mauve-deep leading-relaxed">
+                <p className="text-[15px] lg:text-[16px] font-bold text-mauve-deep leading-relaxed">
                   {/* 読点で改行する（広い画面は1行） */}
                   {feature.lead.map((part, i) => (
                     <Fragment key={part}>
@@ -115,7 +115,7 @@ export function FeaturesSection() {
                   ))}
                 </p>
                 {/* 説明文（改行ルールはファイル先頭のコメント参照） */}
-                <div className="mt-3 space-y-3 text-[13px] lg:text-[15px] leading-loose lg:leading-[1.9]">
+                <div className="mt-3 space-y-3 text-[15px] leading-loose lg:leading-[1.9]">
                   {feature.body.map((lines) => (
                     <p key={lines.join("")}>
                       {lines.map((line, i) => (

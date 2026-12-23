@@ -50,14 +50,14 @@ export function VoicesSection() {
               </span>
 
               <blockquote>
-                <p className="text-center text-[16px] lg:text-[22px] font-bold text-mauve-deep leading-relaxed text-balance">
+                <p className="text-center text-[17px] lg:text-[22px] font-bold text-mauve-deep leading-relaxed text-balance">
                   {voice.headline}
                 </p>
                 <div
                   aria-hidden="true"
                   className="mx-auto my-5 lg:my-6 w-10 h-px bg-gold"
                 />
-                <div className="space-y-4 text-[13px] lg:text-[16px] leading-loose">
+                <div className="space-y-4 text-[15px] lg:text-[16px] leading-loose">
                   {voice.body.map((lines) => (
                     <p key={lines.join("")}>
                       {lines.map((line, i) => (
@@ -71,7 +71,7 @@ export function VoicesSection() {
                 </div>
               </blockquote>
 
-              <figcaption className="mt-6 lg:mt-8 text-right text-[12px] lg:text-[14px] text-ink-soft">
+              <figcaption className="mt-6 lg:mt-8 text-right text-[14px] text-ink-soft">
                 — {voice.source.who}
                 {/* スマホでは出典を2行に分ける */}
                 <span className="hidden sm:inline"> ／ </span>

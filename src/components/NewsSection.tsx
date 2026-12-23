@@ -46,11 +46,11 @@ export function NewsSection() {
       <div className="relative z-10 -mt-8 lg:-mt-16 bg-white rounded-2xl shadow-card p-6 lg:p-10">
         <h3 className="text-center text-ink mb-6 lg:mb-8">
           <div className="text-[20px] lg:text-[32px] font-bold tracking-[0.12em]">
-            こんなことはありませんか？
+            こんなことは ありませんか？
           </div>
           <div className="section-subtitle">For Music Lovers</div>
         </h3>
-        <ul className="mx-auto w-fit max-w-full [word-break:auto-phrase] space-y-3 lg:space-y-4 text-[13px] lg:text-[18px] text-ink leading-relaxed">
+        <ul className="mx-auto w-fit max-w-full [word-break:auto-phrase] space-y-3 lg:space-y-4 text-[15px] lg:text-[18px] text-ink leading-relaxed">
           {CONCERNS.map((concern) => (
             <li key={concern} className="flex items-start gap-3">
               <span
@@ -64,8 +64,8 @@ export function NewsSection() {
           ))}
         </ul>
         <div className="mt-8 lg:mt-10 text-center text-ink leading-loose">
-          <p className="text-[13px] lg:text-[18px]">ひとつでも当てはまる方へ。</p>
-          <p className="mt-2 text-[15px] lg:text-[22px] font-bold text-mauve-deep">
+          <p className="text-[15px] lg:text-[18px]">ひとつでも当てはまる方へ。</p>
+          <p className="mt-2 text-[16px] lg:text-[22px] font-bold text-mauve-deep">
             おといのちオンラインで、
             <br className="sm:hidden" />
             音楽のある日々を
@@ -83,7 +83,7 @@ export function NewsSection() {
           </div>
           <div className="section-subtitle">About</div>
         </h3>
-        <div className="text-center text-[13px] lg:text-[18px] text-ink leading-loose space-y-5 lg:space-y-6 [word-break:auto-phrase]">
+        <div className="text-center text-[15px] lg:text-[18px] text-ink leading-loose space-y-5 lg:space-y-6 [word-break:auto-phrase]">
           {ABOUT_PARAGRAPHS.map((lines) => (
             <p key={lines.join("")}>
               {lines.map((line, i) => (

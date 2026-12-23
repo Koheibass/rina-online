@@ -42,7 +42,7 @@ export function OwnerPhilosophy() {
           </div>
           <div className="section-subtitle">Philosophy</div>
         </h3>
-        <p className="text-center text-[14px] lg:text-[20px] font-bold text-mauve-deep mb-8 lg:mb-12 [word-break:auto-phrase]">
+        <p className="text-center text-[15px] lg:text-[20px] font-bold text-mauve-deep mb-8 lg:mb-12 [word-break:auto-phrase]">
           大人になってからも、
           <br className="sm:hidden" />
           音楽仲間と過ごすあの時間を。
@@ -60,7 +60,7 @@ export function OwnerPhilosophy() {
                 className="object-cover object-[50%_25%]"
               />
             </div>
-            <div className="space-y-4 lg:space-y-5 text-[13px] lg:text-[16px] leading-loose">
+            <div className="space-y-4 lg:space-y-5 text-[15px] lg:text-[16px] leading-loose">
               {STORY.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -78,7 +78,7 @@ export function OwnerPhilosophy() {
               <br />
               そんな場所を自分で作りたい。
             </p>
-            <p className="mt-3 lg:mt-4 text-[13px] lg:text-[16px] leading-loose">
+            <p className="mt-3 lg:mt-4 text-[15px] lg:text-[16px] leading-loose">
               そうして生まれたのが、
               <br />
               おといのちオンラインです。
@@ -90,7 +90,7 @@ export function OwnerPhilosophy() {
           </div>
 
           {/* 結び */}
-          <div className="mt-10 lg:mt-14 space-y-5 lg:space-y-6 text-center text-[13px] lg:text-[16px] leading-loose">
+          <div className="mt-10 lg:mt-14 space-y-5 lg:space-y-6 text-center text-[15px] lg:text-[16px] leading-loose">
             {CLOSING.map((lines) => (
               <p key={lines.join("")}>
                 {lines.map((line, i) => (
@@ -105,13 +105,13 @@ export function OwnerPhilosophy() {
 
           {/* 署名 */}
           <div className="mt-10 lg:mt-14 text-right">
-            <div className="text-[12px] lg:text-[14px] text-ink-soft">
+            <div className="text-[14px] text-ink-soft">
               おといのちオンライン代表
             </div>
             <div className="mt-1 text-[20px] lg:text-[26px] font-bold tracking-[0.2em]">
               赤星 里奈
             </div>
-            <div className="font-label italic text-mauve-deep text-[15px] lg:text-[18px]">
+            <div className="font-label italic text-mauve-deep text-[16px] lg:text-[18px]">
               Rina Akaboshi
             </div>
           </div>

@@ -144,7 +144,7 @@ export function CommunitySection() {
           </div>
           <div className="section-subtitle">Our Community</div>
         </h3>
-        <p className="text-center text-[14px] lg:text-[18px] font-bold text-mauve-deep mb-6 lg:mb-10">
+        <p className="text-center text-[15px] lg:text-[18px] font-bold text-mauve-deep mb-6 lg:mb-10">
           音楽を通じて広がる、素敵な出会い。
         </p>
 
@@ -197,7 +197,7 @@ export function CommunitySection() {
                             className="object-cover"
                           />
                         </div>
-                        <figcaption className="mt-3 lg:mt-4 text-center text-[13px] lg:text-[16px] text-ink [word-break:auto-phrase]">
+                        <figcaption className="mt-3 lg:mt-4 text-center text-[15px] lg:text-[16px] text-ink [word-break:auto-phrase]">
                           {photo.caption}
                         </figcaption>
                       </figure>

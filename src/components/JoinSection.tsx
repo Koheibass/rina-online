@@ -10,10 +10,10 @@ export function JoinSection() {
       <SectionTitle title="ご入会までの流れ" subtitle="Flow" id="join" />
 
       <StepBox title="Step1 Discord登録">
-        <p className="text-[13px] lg:text-[20px] text-ink">
+        <p className="text-[15px] lg:text-[20px] text-ink">
           Discordアプリをダウンロード
         </p>
-        <div className="my-2 text-[13px] lg:text-[20px] text-ink">
+        <div className="my-2 text-[15px] lg:text-[20px] text-ink">
           <div className="flex items-center gap-2 mb-2">
             　iOSの方→
             <a href={EXTERNAL_LINKS.iosApp} target="_blank" rel="noopener noreferrer">
@@ -39,7 +39,7 @@ export function JoinSection() {
             </a>
           </div>
         </div>
-        <p className="text-[13px] lg:text-[20px] text-ink mt-4">
+        <p className="text-[15px] lg:text-[20px] text-ink mt-4">
           ダウンロード後、以下のボタンよりアクセスし、Discordにログイン、
           または会員登録をお願いします。
           <br />
@@ -54,7 +54,7 @@ export function JoinSection() {
       </StepBox>
 
       <StepBox title="Step2 お支払い">
-        <p className="text-[13px] lg:text-[20px] text-ink">
+        <p className="text-[15px] lg:text-[20px] text-ink">
           以下のボタンより、お支払い手続きをお願いします。
           <br />
           その際に、必ず氏名（姓名）を入力してください。
@@ -66,7 +66,7 @@ export function JoinSection() {
       </StepBox>
 
       <StepBox title="Step3 DM送信">
-        <p className="text-[13px] lg:text-[20px] text-ink">
+        <p className="text-[15px] lg:text-[20px] text-ink">
           お支払い時にご入力いただいたお名前を、あかぼしりな宛にDiscord内のDMで必ず送信してください。
           <br />
           その後24時間以内に、ご参加可能となります。
@@ -75,7 +75,7 @@ export function JoinSection() {
         </p>
       </StepBox>
 
-      <p className="text-[13px] lg:text-[20px] text-ink mt-4">
+      <p className="text-[15px] lg:text-[20px] text-ink mt-4">
         ※入会方法でお困りの方は
         <a href={EXTERNAL_LINKS.email} className="font-bold underline">
           こちら (info@rina-akaboshi.com)
